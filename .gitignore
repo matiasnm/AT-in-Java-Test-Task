@@ -96,3 +96,7 @@ fabric.properties
 .settings/
 .project
 .classpath
+
+# Allure
+.allure/
+

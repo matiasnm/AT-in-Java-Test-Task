@@ -68,4 +68,16 @@ mvn clean test -DsuiteXmlFile=src/test/resources/testng-chrome.xml
 
 ## Reports / artifacts
 - Surefire/TestNG reports: `target/surefire-reports/`
+- Allure results (raw): `target/allure-results/`
 - Failure screenshots (TestListener): `target/screenshots/`
+
+### Allure report
+After running tests, generate/serve the Allure HTML report:
+```bash
+# serve report locally
+mvn allure:serve
+
+# or generate static report
+mvn allure:report
+```
+The generated static report is placed under `target/site/allure-maven-plugin/`.
