@@ -46,10 +46,10 @@ public class InventoryPage extends AbstractPage
 
 	public LoginPage logout()
 	{
-		new WebDriverWait(driver, Duration.ofSeconds(WAIT_TIMEOUT_SECONDS))
-				.until(ExpectedConditions.elementToBeClickable(buttonMenu)).click();
-		new WebDriverWait(driver, Duration.ofSeconds(WAIT_TIMEOUT_SECONDS))
-				.until(ExpectedConditions.elementToBeClickable(linkLogout)).click();
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(WAIT_TIMEOUT_SECONDS));
+		wait.until(ExpectedConditions.elementToBeClickable(buttonMenu)).click();
+		wait.until(ExpectedConditions.elementToBeClickable(linkLogout)).click();
+		wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/"));
 		logger.info("Logout performed");
 		return new LoginPage(driver);
 	}
